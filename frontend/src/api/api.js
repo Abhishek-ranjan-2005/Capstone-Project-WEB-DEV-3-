@@ -1,5 +1,6 @@
 // Small fetch wrapper: adds the access token and retries once after refreshing it on a 401
-const BASE = '/api';
+const API_URL = import.meta.env.VITE_API_URL || '';
+const BASE = `${API_URL}/api`;
 let refreshing = null;
 
 const saveTokens = ({ accessToken, refreshToken }) => {
