@@ -33,3 +33,16 @@ const PORT = process.env.PORT || 5000;
 connectDB().then(() => {
   app.listen(PORT, () => console.log(`NoteSpace API running on port ${PORT}`));
 });
+
+const cors = require('cors');
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.CLIENT_URL        // your deployed frontend, e.g. the Vercel URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, cb) =>
+    !origin || allowedOrigins.includes(origin) ? cb(null, true) : cb(new Error('Not allowed by CORS')),
+  credentials: true
+}));
